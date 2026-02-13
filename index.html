@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동아시아사 연도 암기 퀴즈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 15px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .filter-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .filter-title {
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-size: 17px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #667eea, #764ba2) border-box;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            font-weight: 700;
+            color: #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.4s, height 0.4s, top 0.4s, left 0.4s;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .filter-btn.active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .filter-btn.active {
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .country-btn {
+            flex: 1;
+            min-width: calc(50% - 5px);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .quiz-card.active {
+            display: block;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .question {
+            font-size: 22px;
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .option:nth-child(1) { animation-delay: 0.1s; }
+        .option:nth-child(2) { animation-delay: 0.2s; }
+        .option:nth-child(3) { animation-delay: 0.3s; }
+        .option:nth-child(4) { animation-delay: 0.4s; }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-color: #11998e;
+            color: white;
+            animation: correctPulse 0.6s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            border-color: #eb3349;
+            color: white;
+            animation: wrongShake 0.5s ease;
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 25px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+
+        .next-btn.show {
+            display: block;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            display: none;
+            animation: zoomIn 0.6s ease;
+        }
+
+        .result-card.active {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: scoreCount 1s ease;
+        }
+
+        @keyframes scoreCount {
+            from {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .result-text {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        .retry-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+        }
+
+        .retry-btn:active {
+            transform: scale(0.95);
+        }
+
+        .emoji {
+            font-size: 100px;
+            margin-bottom: 25px;
+            animation: emojiFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px);
+            }
+        }
+
+        .study-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 6px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .study-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .study-item-year {
+            font-weight: 900;
+            color: white;
+            font-size: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 18px;
+            border-radius: 12px;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            flex-shrink: 0;
+        }
+
+        .study-item-content {
+            flex: 1;
+        }
+
+        .study-item-event {
+            font-size: 17px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .study-item-country {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+        }
+
+        .search-container {
+            margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-container:hover {
+            transform: scale(1.02);
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-container label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .study-count {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎓 동아시아사 연도 암기</h1>
+            <p>2026 수능 완벽 대비 퀴즈</p>
+        </div>
+
+        <div class="filter-section" id="filterSection">
+            <div class="filter-group">
+                <div class="filter-title">📅 시대 선택</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-period="all">전체</button>
+                    <button class="filter-btn" data-period="ancient">고대~중세</button>
+                    <button class="filter-btn" data-period="modern">근현대(1842~)</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">🌏 국가 선택</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn country-btn active" data-country="all">전체</button>
+                    <button class="filter-btn country-btn" data-country="중국">중국</button>
+                    <button class="filter-btn country-btn" data-country="한국">한국</button>
+                    <button class="filter-btn country-btn" data-country="일본">일본</button>
+                    <button class="filter-btn country-btn" data-country="베트남">베트남</button>
+                    <button class="filter-btn country-btn" data-country="몽골">몽골</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">📝 문제 개수</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-count="10">10문제</button>
+                    <button class="filter-btn" data-count="20">20문제</button>
+                    <button class="filter-btn" data-count="30">30문제</button>
+                    <button class="filter-btn" data-count="50">50문제</button>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startQuiz()">퀴즈 시작하기 🚀</button>
+            <button class="start-btn" onclick="showStudyTable()" style="margin-top: 10px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">외우기 표 보기 📚</button>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+            <div class="progress">
+                <span id="questionNumber">1/10</span>
+                <span class="score-badge" id="score">정답: 0</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 10%"></div>
+            </div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">다음 문제 ▶</button>
+        </div>
+
+        <div class="result-card" id="resultCard">
+            <div class="emoji" id="resultEmoji"></div>
+            <div class="result-score" id="resultScore"></div>
+            <div class="result-text" id="resultText"></div>
+            <button class="retry-btn" onclick="location.reload()">다시 도전하기 🔄</button>
+            <button class="retry-btn" id="retryWrongBtn" onclick="retryWrongQuestions()" style="margin-top: 10px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: none;">틀린 문제만 다시 풀기 ❌</button>
+        </div>
+
+        <div class="result-card" id="studyTable" style="max-height: 85vh; overflow-y: auto; padding: 25px 20px;">
+            <h2 style="margin-bottom: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 26px; text-align: center;">📚 연도 암기표</h2>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 사건명이나 연도로 검색..." onkeyup="filterStudyTable()">
+                <div class="checkbox-container" onclick="toggleModernOnly()">
+                    <input type="checkbox" id="modernOnlyCheckbox" onchange="filterStudyTable()">
+                    <label for="modernOnlyCheckbox">근현대사만 보기 (1842년~)</label>
+                </div>
+            </div>
+
+            <div class="study-count" id="studyCount"></div>
+            <div id="studyTableContent"></div>
+            <button class="retry-btn" onclick="closeStudyTable()" style="margin-top: 25px;">돌아가기</button>
+        </div>
+    </div>
+
+    <script>
+        // 파티클 생성
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        const allQuestions = [
+            // Part One (고대~중세)
+            {event: "진의 전국 시대 통일", year: -221, country: "중국", period: "ancient"},
+            {event: "흉노, 평성 백등산 전투 승리", year: -200, country: "중국", period: "ancient"},
+            {event: "장건, (대)월지 파견", year: -139, country: "중국", period: "ancient"},
+            {event: "위만조선 멸망과 한 4군 설치", year: -108, country: "한국", period: "ancient"},
+            {event: "한위노국왕인", year: 57, country: "일본", period: "ancient"},
+            {event: "히미코, 친위왜왕", year: 239, country: "일본", period: "ancient"},
+            {event: "전조 수립과 5호 16국 시작", year: 304, country: "중국", period: "ancient"},
+            {event: "흉노, 서진의 수도 뤄양 점령", year: 311, country: "중국", period: "ancient"},
+            {event: "고구려, 낙랑군 축출", year: 313, country: "한국", period: "ancient"},
+            {event: "사마예(중종), 동진 건국", year: 317, country: "중국", period: "ancient"},
+            {event: "유유, 남조의 송(宋) 건국", year: 420, country: "중국", period: "ancient"},
+            {event: "북위 태무제(탁발도), 화북 통일", year: 439, country: "중국", period: "ancient"},
+            {event: "균전제 최초 실시", year: 485, country: "중국", period: "ancient"},
+            {event: "북위 효문제, 뤄양 천도", year: 493, country: "중국", period: "ancient"},
+            {event: "남조의 제(齊) 멸망과 양(梁) 건국", year: 502, country: "중국", period: "ancient"},
+            {event: "수(隋) 문제, 남북조 통일", year: 589, country: "중국", period: "ancient"},
+            {event: "쇼토쿠 태자의 섭정", year: 593, country: "일본", period: "ancient"},
+            {event: "이연(고조), 당(唐) 건국", year: 618, country: "중국", period: "ancient"},
+            {event: "일본, 견당사 파견", year: 630, country: "일본", period: "ancient"},
+            {event: "당 태종(이세민), 동돌궐 정복", year: 630, country: "중국", period: "ancient"},
+            {event: "문성 공주, 토번(吐蕃)에 시집", year: 640, country: "중국", period: "ancient"},
+            {event: "을사의 변", year: 645, country: "일본", period: "ancient"},
+            {event: "나당 동맹 체결", year: 648, country: "한국", period: "ancient"},
+            {event: "백강 전투", year: 663, country: "한국", period: "ancient"},
+            {event: "안동도호부 설치", year: 668, country: "한국", period: "ancient"},
+            {event: "기벌포 전투", year: 676, country: "한국", period: "ancient"},
+            {event: "안남도호부 설치", year: 679, country: "베트남", period: "ancient"},
+            {event: "당, 부모은중경 편찬", year: 695, country: "중국", period: "ancient"},
+            {event: "대조영(고왕), 진(발해) 건국", year: 698, country: "한국", period: "ancient"},
+            {event: "다이호 율령 반포", year: 701, country: "일본", period: "ancient"},
+            {event: "일본, 나라(헤이조쿄) 천도", year: 710, country: "일본", period: "ancient"},
+            {event: "시박사 설치", year: 714, country: "중국", period: "ancient"},
+            {event: "도다이사(東大寺) 창건", year: 745, country: "일본", period: "ancient"},
+            {event: "당~발해, 조공·책봉 관계 체결", year: 762, country: "한국", period: "ancient"},
+            {event: "신라, 독서삼품과 실시", year: 788, country: "한국", period: "ancient"},
+            {event: "일본, 교토(헤이안쿄) 천도", year: 794, country: "일본", period: "ancient"},
+            {event: "청해진, 해상 교역 주도", year: 828, country: "한국", period: "ancient"},
+            {event: "야율아보기, 거란 건국", year: 916, country: "몽골", period: "ancient"},
+            {event: "요(遼), 연운 16주 획득", year: 936, country: "중국", period: "ancient"},
+            {event: "송(宋), 5대 10국의 분열 수습", year: 979, country: "중국", period: "ancient"},
+            {event: "요 성종, 고려 1차 침입", year: 993, country: "한국", period: "ancient"},
+            {event: "진종(宋)~성종(遼), 전연의 맹약", year: 1004, country: "중국", period: "ancient"},
+            {event: "이원호, 서하(西夏) 건국", year: 1038, country: "중국", period: "ancient"},
+            {event: "고려, 동북 9성 반환", year: 1109, country: "한국", period: "ancient"},
+            {event: "완옌부 아구타, 금(金) 건국", year: 1115, country: "중국", period: "ancient"},
+            {event: "정강의 변(靖康之變), 북송 멸망", year: 1126, country: "중국", period: "ancient"},
+            {event: "남송~금, 소흥화의(紹興和議)", year: 1142, country: "중국", period: "ancient"},
+            {event: "금, 중도(베이징) 천도", year: 1153, country: "중국", period: "ancient"},
+            {event: "가마쿠라 막부 수립", year: 1185, country: "일본", period: "ancient"},
+            {event: "테무친, 몽골계 부족 통합", year: 1206, country: "몽골", period: "ancient"},
+            {event: "칭기즈 칸, 중도(연경) 점령", year: 1215, country: "몽골", period: "ancient"},
+            {event: "베트남, 쩐 왕조의 성립", year: 1225, country: "베트남", period: "ancient"},
+            {event: "오고타이 칸, 고려 제1차 침입", year: 1231, country: "한국", period: "ancient"},
+            {event: "몽골, 남송 1차 침입", year: 1235, country: "중국", period: "ancient"},
+            {event: "쿠빌라이 칸, 대도(베이징) 천도", year: 1272, country: "몽골", period: "ancient"},
+            {event: "바얀, 남송 수도 임안 점령", year: 1276, country: "중국", period: "ancient"},
+            {event: "몽골·고려, 일본 2차 원정", year: 1281, country: "일본", period: "ancient"},
+            {event: "곽수경, 수시력 제작", year: 1281, country: "중국", period: "ancient"},
+            {event: "일본, 남북조의 내란 시대", year: 1336, country: "일본", period: "ancient"},
+            {event: "중국 각지를 여행하는 이븐 바투타", year: 1344, country: "중국", period: "ancient"},
+            {event: "주원장(홍무제), 명(明) 건국", year: 1368, country: "중국", period: "ancient"},
+            {event: "이성계, 위화도 회군", year: 1388, country: "한국", period: "ancient"},
+            {event: "무로마치 막부와 명의 감합무역", year: 1404, country: "일본", period: "ancient"},
+            {event: "정화의 항해(영락제~선덕제)", year: 1405, country: "중국", period: "ancient"},
+            {event: "조선 세종, 이종무 쓰시마 정벌", year: 1419, country: "한국", period: "ancient"},
+            {event: "조선, 삼포에서 왜인과 교역", year: 1426, country: "한국", period: "ancient"},
+            {event: "레 러이, 후레(後黎) 왕조 개창", year: 1428, country: "베트남", period: "ancient"},
+            {event: "류큐 왕국 수립(수도 나하)", year: 1429, country: "일본", period: "ancient"},
+            {event: "토목보의 변(정통의 변)", year: 1449, country: "중국", period: "ancient"},
+            {event: "오닌의 난", year: 1467, country: "일본", period: "ancient"},
+            {event: "연은분리법(회취법) 발명", year: 1503, country: "일본", period: "ancient"},
+            {event: "삼포왜란", year: 1510, country: "한국", period: "ancient"},
+            {event: "포르투갈, 믈라카 점령", year: 1511, country: "베트남", period: "ancient"},
+            {event: "이와미 은광 개발 시작", year: 1526, country: "일본", period: "ancient"},
+            {event: "회취법 최초 일본 전수", year: 1533, country: "일본", period: "ancient"},
+            {event: "일본, 조총 전래(from 포르투갈)", year: 1543, country: "일본", period: "ancient"},
+            {event: "주세붕, 백운동 서원 건립", year: 1543, country: "한국", period: "ancient"},
+            {event: "경술의 변(庚戌之變)", year: 1550, country: "중국", period: "ancient"},
+            {event: "명, 해금령 해제", year: 1567, country: "중국", period: "ancient"},
+            {event: "포르투갈, 나가사키 개항", year: 1570, country: "일본", period: "ancient"},
+            {event: "에스파냐, 마닐라 점령", year: 1571, country: "베트남", period: "ancient"},
+            {event: "장거정의 개혁 정치", year: 1572, country: "중국", period: "ancient"},
+            {event: "나가시노 전투", year: 1575, country: "일본", period: "ancient"},
+            {event: "명, 일조편법 전국 실시", year: 1581, country: "중국", period: "ancient"},
+            {event: "마테오 리치, 마카오 도착", year: 1582, country: "중국", period: "ancient"},
+            {event: "일본, 무기 몰수령(도수령) 시행", year: 1588, country: "일본", period: "ancient"},
+            {event: "도요토미 히데요시, 전국 시대 통일", year: 1590, country: "일본", period: "ancient"},
+            {event: "사야가(김충선) 귀순", year: 1592, country: "한국", period: "ancient"},
+            {event: "평양성 탈환과 벽제관 전투", year: 1593, country: "한국", period: "ancient"},
+            {event: "『사서오경왜훈』 집필", year: 1599, country: "일본", period: "ancient"},
+            {event: "세키가하라 전투", year: 1600, country: "일본", period: "ancient"},
+            {event: "곤여만국전도 제작(~이지조)", year: 1602, country: "중국", period: "ancient"},
+            {event: "천주실의 저술", year: 1603, country: "중국", period: "ancient"},
+            {event: "에도 막부, 슈인장(朱印狀) 발급", year: 1604, country: "일본", period: "ancient"},
+            {event: "조선 통신사 재개", year: 1607, country: "한국", period: "ancient"},
+            {event: "조선, 대동법 시행과 공인 등장", year: 1608, country: "한국", period: "ancient"},
+            {event: "기유약조 체결(조선~대마도주)", year: 1609, country: "한국", period: "ancient"},
+            {event: "사쓰마번의 류큐 침공", year: 1609, country: "일본", period: "ancient"},
+            {event: "사르후 전투(강홍립의 투항)", year: 1619, country: "한국", period: "ancient"},
+            {event: "네덜란드, 바타비아 무역 기지", year: 1619, country: "베트남", period: "ancient"},
+            {event: "모문룡의 가도(철산) 주둔", year: 1622, country: "한국", period: "ancient"},
+            {event: "아담 샬, 중국 입국", year: 1622, country: "중국", period: "ancient"},
+            {event: "조선, 인조반정(광해군 폐위)", year: 1623, country: "한국", period: "ancient"},
+            {event: "네덜란드, 타이완 식민지 건설", year: 1624, country: "베트남", period: "ancient"},
+            {event: "정묘년의 맹약(후금~조선)", year: 1627, country: "한국", period: "ancient"},
+            {event: "정두원, 천리경 소개", year: 1631, country: "중국", period: "ancient"},
+            {event: "후금 홍타이지, 칭제건원", year: 1636, country: "중국", period: "ancient"},
+            {event: "조선, 명과의 관계 단절", year: 1637, country: "한국", period: "ancient"},
+            {event: "일본, 포르투갈 상인 추방", year: 1639, country: "일본", period: "ancient"},
+            {event: "네덜란드, 데지마 상관 이전", year: 1641, country: "일본", period: "ancient"},
+            {event: "이자성의 군대, 베이징 점령", year: 1644, country: "중국", period: "ancient"},
+            {event: "숭정제가 순천부의 경사(京師)에서 난리로 인해 생을 마감", year: 1644, country: "중국", period: "ancient"},
+            {event: "아담 샬, 시헌력 제작", year: 1645, country: "중국", period: "ancient"},
+            {event: "소현세자 귀국", year: 1645, country: "한국", period: "ancient"},
+            {event: "강희제, 천계령(遷界令) 선포", year: 1661, country: "중국", period: "ancient"},
+            {event: "삼번의 난", year: 1673, country: "중국", period: "ancient"},
+            {event: "초량 왜관 설치", year: 1678, country: "한국", period: "ancient"},
+            {event: "청, 해관(海關) 설치", year: 1685, country: "중국", period: "ancient"},
+            {event: "일본, 유시마 성당(문묘) 설립", year: 1690, country: "일본", period: "ancient"},
+            {event: "조선, 만동묘 건립", year: 1703, country: "한국", period: "ancient"},
+            {event: "에도 막부, 신패(信牌) 발급 시작", year: 1715, country: "일본", period: "ancient"},
+            {event: "옹정제, 『대의각미록』 간행", year: 1729, country: "중국", period: "ancient"},
+            {event: "청(淸), 지정은제 전국 시행", year: 1730, country: "중국", period: "ancient"},
+            {event: "청, 교역항을 광저우로 제한", year: 1757, country: "중국", period: "ancient"},
+            {event: "고소번화도(성세자생도) 제작", year: 1759, country: "중국", period: "ancient"},
+            {event: "공행(公行) 무역 시작", year: 1760, country: "중국", period: "ancient"},
+            {event: "『해체신서』 간행과 난학 본격화", year: 1774, country: "일본", period: "ancient"},
+            {event: "에도막부, 덴메이 대기근", year: 1782, country: "일본", period: "ancient"},
+            {event: "청, 고증학의 발전", year: 1782, country: "중국", period: "ancient"},
+            {event: "조설근, 『홍루몽』 출판", year: 1791, country: "중국", period: "ancient"},
+            {event: "매카트니 사절단, 무역 확대 요구", year: 1793, country: "중국", period: "ancient"},
+            {event: "백련교도의 난", year: 1796, country: "중국", period: "ancient"},
+            {event: "모토오리 노리나가, 『고사기전』", year: 1798, country: "일본", period: "ancient"},
+            {event: "흠차대신 임칙서, 아편 몰수·소각", year: 1839, country: "중국", period: "ancient"},
+
+            // Part Two (근현대사 1842~)
+            {event: "난징 조약", year: 1842, country: "중국", period: "modern"},
+            {event: "홍수전, 상제회(上帝會) 조직", year: 1851, country: "중국", period: "modern"},
+            {event: "미일 화친 조약 체결", year: 1854, country: "일본", period: "modern"},
+            {event: "애로호 사건", year: 1856, country: "중국", period: "modern"},
+            {event: "미일 수호 통상 조약 체결", year: 1858, country: "일본", period: "modern"},
+            {event: "옌타이(즈푸) 등 추가 개항 약속", year: 1858, country: "중국", period: "modern"},
+            {event: "베이징 조약 체결", year: 1860, country: "중국", period: "modern"},
+            {event: "청, 중체서용의 양무운동 전개", year: 1861, country: "중국", period: "modern"},
+            {event: "제1차 사이공 조약 체결", year: 1862, country: "베트남", period: "modern"},
+            {event: "조선, 흥선대원군 집권", year: 1863, country: "한국", period: "modern"},
+            {event: "태평천국의 수도를 함락하는 신사", year: 1864, country: "중국", period: "modern"},
+            {event: "윌리엄 마틴, 만국공법 한역", year: 1864, country: "중국", period: "modern"},
+            {event: "금릉기기국 설립", year: 1865, country: "중국", period: "modern"},
+            {event: "존왕양이 운동 전개", year: 1866, country: "일본", period: "modern"},
+            {event: "일본, 메이지 정부 수립", year: 1868, country: "일본", period: "modern"},
+            {event: "요코하마 마이니치 신문 창간", year: 1870, country: "일본", period: "modern"},
+            {event: "청일 수호 조규 체결", year: 1871, country: "중국", period: "modern"},
+            {event: "메이지 정부, 폐번치현 단행", year: 1871, country: "일본", period: "modern"},
+            {event: "이와쿠라 도모미 사절단의 활동", year: 1871, country: "일본", period: "modern"},
+            {event: "신보 창간(상하이)", year: 1872, country: "중국", period: "modern"},
+            {event: "도쿄~요코하마 철도 개통", year: 1872, country: "일본", period: "modern"},
+            {event: "일본, 소학교령 반포", year: 1872, country: "일본", period: "modern"},
+            {event: "일본, 태양력 채택", year: 1873, country: "일본", period: "modern"},
+            {event: "일본의 자유 민권 운동", year: 1874, country: "일본", period: "modern"},
+            {event: "운요호 사건", year: 1875, country: "한국", period: "modern"},
+            {event: "상하이 철도 개통", year: 1876, country: "중국", period: "modern"},
+            {event: "도쿄 대학 개교식", year: 1877, country: "일본", period: "modern"},
+            {event: "메이지 정부, 류큐 병합", year: 1879, country: "일본", period: "modern"},
+            {event: "조선, 임오군란", year: 1882, country: "한국", period: "modern"},
+            {event: "청프 전쟁 발발과 갑신정변", year: 1884, country: "한국", period: "modern"},
+            {event: "조선, 육영공원 설립", year: 1886, country: "한국", period: "modern"},
+            {event: "대일본 제국 헌법 공포", year: 1889, country: "일본", period: "modern"},
+            {event: "일본 제국의회 개설", year: 1890, country: "일본", period: "modern"},
+            {event: "교육칙어 공포", year: 1890, country: "일본", period: "modern"},
+            {event: "전주 화약 체결", year: 1894, country: "한국", period: "modern"},
+            {event: "풍도 해전과 청일 전쟁 발발", year: 1894, country: "중국", period: "modern"},
+            {event: "교육입국 조서 반포", year: 1895, country: "한국", period: "modern"},
+            {event: "시모노세키 조약 체결", year: 1895, country: "일본", period: "modern"},
+            {event: "조선, 태양력 시행", year: 1896, country: "한국", period: "modern"},
+            {event: "조선, 독립신문 창간", year: 1896, country: "한국", period: "modern"},
+            {event: "대한제국 수립", year: 1897, country: "한국", period: "modern"},
+            {event: "변법자강 운동", year: 1898, country: "중국", period: "modern"},
+            {event: "옌푸, 천연론 출간", year: 1898, country: "중국", period: "modern"},
+            {event: "찬양회, 여권 통문 발표", year: 1898, country: "중국", period: "modern"},
+            {event: "경사대학당 설치(베이징)", year: 1898, country: "중국", period: "modern"},
+            {event: "광무개혁 추진", year: 1898, country: "한국", period: "modern"},
+            {event: "경인 철도(서울~제물포) 개통식", year: 1899, country: "한국", period: "modern"},
+            {event: "대한국국제 반포", year: 1899, country: "한국", period: "modern"},
+            {event: "의화단(義和團), 산둥 봉기", year: 1899, country: "중국", period: "modern"},
+            {event: "외국 군대의 베이징 주둔 허용", year: 1901, country: "중국", period: "modern"},
+            {event: "청, 신정(新政) 추진", year: 1901, country: "중국", period: "modern"},
+            {event: "동해해전[러시아 ó 일본]", year: 1905, country: "일본", period: "modern"},
+            {event: "러시아, 뤼순․다롄의 조차권 포기", year: 1905, country: "중국", period: "modern"},
+            {event: "을사늑약(대한제국, 외교권 박탈)", year: 1905, country: "한국", period: "modern"},
+            {event: "아주 화친회 결성(도쿄)", year: 1907, country: "일본", period: "modern"},
+            {event: "흠정헌법 대강 반포", year: 1908, country: "중국", period: "modern"},
+            {event: "우창(무창) 신군(新軍) 봉기", year: 1911, country: "중국", period: "modern"},
+            {event: "쑨원, 중화민국 수립(난징)", year: 1912, country: "중국", period: "modern"},
+            {event: "중국, 태양력 도입", year: 1912, country: "중국", period: "modern"},
+            {event: "베이징 대학교 설립", year: 1912, country: "중국", period: "modern"},
+            {event: "위안스카이의 제제(帝制) 운동", year: 1913, country: "중국", period: "modern"},
+            {event: "제1차 세계 대전 발발", year: 1914, country: "중국", period: "modern"},
+            {event: "천두슈 등 신문화 운동 전개", year: 1915, country: "중국", period: "modern"},
+            {event: "일본, '대중국 21개조' 요구", year: 1915, country: "일본", period: "modern"},
+            {event: "중국, 군벌 난립 시대", year: 1916, country: "중국", period: "modern"},
+            {event: "윌슨, 민족 자결주의 제창", year: 1918, country: "중국", period: "modern"},
+            {event: "파리 강화 회의", year: 1919, country: "중국", period: "modern"},
+            {event: "중국, 5·4 운동", year: 1919, country: "중국", period: "modern"},
+            {event: "중국, 베르사유 조약 조인 거부", year: 1919, country: "중국", period: "modern"},
+            {event: "쑨원, 중국 국민당 창당", year: 1919, country: "중국", period: "modern"},
+            {event: "대한민국 임시 정부 수립(상하이)", year: 1919, country: "한국", period: "modern"},
+            {event: "봉오동 전투", year: 1920, country: "한국", period: "modern"},
+            {event: "워싱턴 체제 성립", year: 1921, country: "중국", period: "modern"},
+            {event: "제1차 국공 합작(반군벌)", year: 1924, country: "중국", period: "modern"},
+            {event: "장제스, 북벌 개시 선언(광저우)", year: 1926, country: "중국", period: "modern"},
+            {event: "혁명군 총사령부 난창 주둔", year: 1927, country: "중국", period: "modern"},
+            {event: "국민 정부, 광저우 → 우한 이동", year: 1927, country: "중국", period: "modern"},
+            {event: "상하이 4·12 사변", year: 1927, country: "중국", period: "modern"},
+            {event: "신간회 창립", year: 1927, country: "한국", period: "modern"},
+            {event: "동방 무정부주의자 연맹 결성", year: 1927, country: "중국", period: "modern"},
+            {event: "일본, 제2·제3차 산둥 출병", year: 1928, country: "일본", period: "modern"},
+            {event: "일본 반제 동맹 결성", year: 1929, country: "일본", period: "modern"},
+            {event: "류탸오후(柳條溝) 사건", year: 1931, country: "중국", period: "modern"},
+            {event: "한중 민족 항일 (대)동맹 결성", year: 1931, country: "한국", period: "modern"},
+            {event: "국제 연맹 리튼 조사단 파견", year: 1932, country: "중국", period: "modern"},
+            {event: "윤봉길, 상하이 훙커우 공원 의거", year: 1932, country: "한국", period: "modern"},
+            {event: "조선 혁명군, 영릉가 전투", year: 1932, country: "한국", period: "modern"},
+            {event: "일본, 국제 연맹 탈퇴", year: 1933, country: "일본", period: "modern"},
+            {event: "동북 인민 혁명군 결성", year: 1933, country: "중국", period: "modern"},
+            {event: "조선 혁명군, 흥경(성) 전투", year: 1933, country: "한국", period: "modern"},
+            {event: "홍군, 대장정으로 옌안 도달", year: 1936, country: "중국", period: "modern"},
+            {event: "장쉐량·양후청, 시안 사건", year: 1936, country: "중국", period: "modern"},
+            {event: "루거우차오(蘆溝橋) 사건 발생", year: 1937, country: "중국", period: "modern"},
+            {event: "제2차 국공 합작(일치 항일 전선)", year: 1937, country: "중국", period: "modern"},
+            {event: "난징 국민 정부의 충칭 천도", year: 1938, country: "중국", period: "modern"},
+            {event: "조선의용대 창설(한커우)", year: 1938, country: "한국", period: "modern"},
+            {event: "재화 일본 인민 반전 동맹", year: 1938, country: "일본", period: "modern"},
+            {event: "제2차 세계 대전 발발", year: 1939, country: "중국", period: "modern"},
+            {event: "삼국 동맹 조약 체결", year: 1940, country: "일본", period: "modern"},
+            {event: "한국광복군 창설(충칭)", year: 1940, country: "한국", period: "modern"},
+            {event: "일본 하와이 진주만, 필리핀 폭격", year: 1941, country: "일본", period: "modern"},
+            {event: "미국·영국 → 일본에 선전포고", year: 1941, country: "일본", period: "modern"},
+            {event: "미드웨이 해전", year: 1942, country: "일본", period: "modern"},
+            {event: "조선의용대 → 한국광복군 합류", year: 1942, country: "한국", period: "modern"},
+            {event: "조선의용군 창설(옌안)", year: 1942, country: "한국", period: "modern"},
+            {event: "과달카날에서 전투하는 미군", year: 1942, country: "일본", period: "modern"},
+            {event: "카이로 회담", year: 1943, country: "중국", period: "modern"},
+            {event: "얄타 회담", year: 1945, country: "중국", period: "modern"},
+            {event: "포츠담 회담", year: 1945, country: "일본", period: "modern"},
+            {event: "소련 대일 전쟁 참여", year: 1945, country: "중국", period: "modern"},
+            {event: "나가사키 원자폭탄 투하", year: 1945, country: "일본", period: "modern"},
+            {event: "일본 천황, 무조건 항복 선언", year: 1945, country: "일본", period: "modern"},
+            {event: "베트남 민주 공화국 수립", year: 1945, country: "베트남", period: "modern"},
+            {event: "일본, 연합국 최고 사령부 설치", year: 1945, country: "일본", period: "modern"},
+            {event: "중국, 쌍십 협정", year: 1945, country: "중국", period: "modern"},
+            {event: "국제 연합[UN] 창설", year: 1945, country: "중국", period: "modern"},
+            {event: "극동 국제 군사 재판 개최", year: 1946, country: "일본", period: "modern"},
+            {event: "국공 내전 발발", year: 1946, country: "중국", period: "modern"},
+            {event: "일본국 헌법(평화 헌법) 공포", year: 1946, country: "일본", period: "modern"},
+            {event: "베트남 독립 전쟁 발발", year: 1946, country: "베트남", period: "modern"},
+            {event: "대한민국 정부 수립 선포식", year: 1948, country: "한국", period: "modern"},
+            {event: "중화 인민 공화국 수립 선포", year: 1949, country: "중국", period: "modern"},
+            {event: "애치슨 라인 발표", year: 1950, country: "한국", period: "modern"},
+            {event: "경찰예비대 창설", year: 1950, country: "일본", period: "modern"},
+            {event: "샌프란시스코 강화 조약 조인식", year: 1951, country: "일본", period: "modern"},
+            {event: "일화 평화조약", year: 1952, country: "일본", period: "modern"},
+            {event: "한국, 정전 협정 체결", year: 1953, country: "한국", period: "modern"},
+            {event: "중국, 제1차 5개년 계획 시작", year: 1953, country: "중국", period: "modern"},
+            {event: "제네바 회담", year: 1954, country: "베트남", period: "modern"},
+            {event: "일본, 자위대 설립", year: 1954, country: "일본", period: "modern"},
+            {event: "한국, 삼백산업 활성화", year: 1955, country: "한국", period: "modern"},
+            {event: "베트남 공화국 수립", year: 1955, country: "베트남", period: "modern"},
+            {event: "일본, 자유민주당 창당", year: 1955, country: "일본", period: "modern"},
+            {event: "마오쩌둥, 대약진 운동 추진", year: 1958, country: "중국", period: "modern"},
+            {event: "중국, 인민공사 설립", year: 1958, country: "중국", period: "modern"},
+            {event: "류사오치, 중국 국가 주석 취임", year: 1959, country: "중국", period: "modern"},
+            {event: "일본, 안보 투쟁 전개", year: 1960, country: "일본", period: "modern"},
+            {event: "남베트남 민족 해방 전선 결성", year: 1960, country: "베트남", period: "modern"},
+            {event: "4·19 혁명 전개", year: 1960, country: "한국", period: "modern"},
+            {event: "1차 경제 개발 5개년 계획 시작", year: 1962, country: "한국", period: "modern"},
+            {event: "통킹만 사건", year: 1964, country: "베트남", period: "modern"},
+            {event: "도쿄 올림픽 개최(아시아 최초)", year: 1964, country: "일본", period: "modern"},
+            {event: "한일 기본 조약 조인", year: 1965, country: "한국", period: "modern"},
+            {event: "한국, 베트남에 전투 부대 파병", year: 1965, country: "한국", period: "modern"},
+            {event: "문화대혁명 시작", year: 1966, country: "중국", period: "modern"},
+            {event: "홍위병의 활동", year: 1966, country: "중국", period: "modern"},
+            {event: "케산 포위전, 구정 대공세", year: 1968, country: "베트남", period: "modern"},
+            {event: "닉슨 독트린(괌 선언)", year: 1969, country: "베트남", period: "modern"},
+            {event: "호찌민 사망", year: 1969, country: "베트남", period: "modern"},
+            {event: "중국, 국제 연합[UN] 가입", year: 1971, country: "중국", period: "modern"},
+            {event: "미·중 공동 성명", year: 1972, country: "중국", period: "modern"},
+            {event: "중·일 공동 성명", year: 1972, country: "중국", period: "modern"},
+            {event: "10월 유신 선포", year: 1972, country: "한국", period: "modern"},
+            {event: "북한, 사회주의 헌법 공포", year: 1972, country: "한국", period: "modern"},
+            {event: "파리 평화 협정 체결", year: 1973, country: "베트남", period: "modern"},
+            {event: "제1·2차 석유 파동", year: 1973, country: "중국", period: "modern"},
+            {event: "베트남 사회주의 공화국 수립", year: 1976, country: "베트남", period: "modern"},
+            {event: "일본, 록히드 사건", year: 1976, country: "일본", period: "modern"},
+            {event: "중일 평화 우호 조약", year: 1978, country: "중국", period: "modern"},
+            {event: "덩샤오핑 집권", year: 1978, country: "중국", period: "modern"},
+            {event: "미국과 중국의 국교 수립", year: 1979, country: "중국", period: "modern"},
+            {event: "선전 경제특구 설치", year: 1979, country: "중국", period: "modern"},
+            {event: "박정희 유신 체제 종식", year: 1979, country: "한국", period: "modern"},
+            {event: "북한, 합영법 제정", year: 1984, country: "한국", period: "modern"},
+            {event: "플라자 합의", year: 1985, country: "일본", period: "modern"},
+            {event: "베트남 공산당 제6차 전국 대표 대회", year: 1986, country: "베트남", period: "modern"},
+            {event: "타이완, 민주 진보당 창당", year: 1986, country: "중국", period: "modern"},
+            {event: "한국, 6월 민주 항쟁", year: 1987, country: "한국", period: "modern"},
+            {event: "타이완, 계엄령 해제", year: 1987, country: "중국", period: "modern"},
+            {event: "중국, 톈안먼 사건", year: 1989, country: "중국", period: "modern"},
+            {event: "타이완, 복수 정당제 도입", year: 1989, country: "중국", period: "modern"},
+            {event: "일본, '잃어버린 30년' 시작", year: 1990, country: "일본", period: "modern"},
+            {event: "덩샤오핑, 남순강화", year: 1992, country: "중국", period: "modern"},
+            {event: "한·중 수교", year: 1992, country: "한국", period: "modern"},
+            {event: "한·베트남 수교", year: 1992, country: "한국", period: "modern"},
+            {event: "호소카와 모리히로 내각 수립", year: 1993, country: "일본", period: "modern"},
+            {event: "일본 관방장관 고노 담화", year: 1993, country: "일본", period: "modern"},
+            {event: "타이완, 총통 직선제 개헌", year: 1994, country: "중국", period: "modern"},
+            {event: "무라야마 담화", year: 1995, country: "일본", period: "modern"},
+            {event: "한국, IMF 경제 위기", year: 1997, country: "한국", period: "modern"},
+            {event: "한국, 최초 평화적 정권 교체", year: 1998, country: "한국", period: "modern"},
+            {event: "남북, 금강산 관광", year: 1998, country: "한국", period: "modern"},
+            {event: "타이완, 천수이볜 집권", year: 2000, country: "중국", period: "modern"},
+            {event: "중국, 세계 무역 기구 가입", year: 2001, country: "중국", period: "modern"},
+            {event: "개성 공단 조성", year: 2004, country: "한국", period: "modern"},
+            {event: "하토야마 유키오 내각 수립", year: 2009, country: "일본", period: "modern"},
+            {event: "자민당 재집권", year: 2012, country: "일본", period: "modern"},
+            {event: "한·중 자유무역협정 체결", year: 2015, country: "한국", period: "modern"}
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedPeriod = 'all';
+        let selectedCountry = 'all';
+        let questionCount = 10;
+        let wrongQuestions = [];
+        let allStudyItems = []; // 외우기 표 전체 데이터 저장
+
+        // 필터 버튼 이벤트
+        document.querySelectorAll('[data-period]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedPeriod = this.dataset.period;
+            });
+        });
+
+        document.querySelectorAll('[data-country]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('[data-country]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedCountry = this.dataset.country;
+            });
+        });
+
+        document.querySelectorAll('[data-count]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('[data-count]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                questionCount = parseInt(this.dataset.count);
+            });
+        });
+
+        function startQuiz() {
+            let filtered = allQuestions;
+            
+            if (selectedPeriod !== 'all') {
+                filtered = filtered.filter(q => q.period === selectedPeriod);
+            }
+            
+            if (selectedCountry !== 'all') {
+                filtered = filtered.filter(q => q.country === selectedCountry);
+            }
+
+            if (filtered.length < questionCount) {
+                alert(`문제가 ${questionCount}개 미만입니다. 다른 필터를 선택해주세요.`);
+                return;
+            }
+
+            currentQuestions = filtered.sort(() => Math.random() - 0.5).slice(0, questionCount);
+            currentQuestionIndex = 0;
+            score = 0;
+            wrongQuestions = [];
+
+            document.getElementById('filterSection').style.display = 'none';
+            document.getElementById('quizCard').classList.add('active');
+            
+            showQuestion();
+        }
+
+        function retryWrongQuestions() {
+            if (wrongQuestions.length === 0) {
+                alert('틀린 문제가 없습니다!');
+                return;
+            }
+
+            currentQuestions = wrongQuestions;
+            currentQuestionIndex = 0;
+            score = 0;
+            wrongQuestions = [];
+
+            document.getElementById('resultCard').classList.remove('active');
+            document.getElementById('quizCard').classList.add('active');
+            
+            showQuestion();
+        }
+
+        function showStudyTable() {
+            let filtered = allQuestions;
+            
+            if (selectedPeriod !== 'all') {
+                filtered = filtered.filter(q => q.period === selectedPeriod);
+            }
+            
+            if (selectedCountry !== 'all') {
+                filtered = filtered.filter(q => q.country === selectedCountry);
+            }
+
+            // 연도순 정렬
+            filtered.sort((a, b) => a.year - b.year);
+
+            // 전체 데이터 저장
+            allStudyItems = filtered;
+
+            renderStudyTable(filtered);
+
+            document.getElementById('filterSection').style.display = 'none';
+            document.getElementById('studyTable').classList.add('active');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('modernOnlyCheckbox').checked = false;
+        }
+
+        function renderStudyTable(items) {
+            let html = '';
+            items.forEach(q => {
+                html += `
+                    <div class="study-item" data-event="${q.event}" data-year="${q.year}" data-period="${q.period}">
+                        <div class="study-item-year">${formatYear(q.year)}</div>
+                        <div class="study-item-content">
+                            <div class="study-item-event">${q.event}</div>
+                            <span class="study-item-country">${q.country}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('studyTableContent').innerHTML = html;
+            document.getElementById('studyCount').textContent = `총 ${items.length}개 항목`;
+        }
+
+        function toggleModernOnly() {
+            const checkbox = document.getElementById('modernOnlyCheckbox');
+            checkbox.checked = !checkbox.checked;
+            filterStudyTable();
+        }
+
+        function filterStudyTable() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const modernOnly = document.getElementById('modernOnlyCheckbox').checked;
+
+            let filtered = allStudyItems;
+
+            // 근현대사 필터
+            if (modernOnly) {
+                filtered = filtered.filter(q => q.year >= 1842);
+            }
+
+            // 검색 필터
+            if (searchText) {
+                filtered = filtered.filter(q => {
+                    const eventMatch = q.event.toLowerCase().includes(searchText);
+                    const yearMatch = formatYear(q.year).includes(searchText);
+                    return eventMatch || yearMatch;
+                });
+            }
+
+            renderStudyTable(filtered);
+        }
+
+        function closeStudyTable() {
+            document.getElementById('studyTable').classList.remove('active');
+            document.getElementById('filterSection').style.display = 'block';
+        }
+
+        function generateWrongAnswers(correctYear, period) {
+            const wrongAnswers = [];
+            const usedYears = new Set([correctYear]);
+            
+            if (period === 'modern') {
+                // 근현대사: ±15년 이내
+                const candidates = [];
+                for (let offset = -15; offset <= 15; offset++) {
+                    if (offset !== 0) {
+                        const year = correctYear + offset;
+                        if (year >= 1842 && !usedYears.has(year)) {
+                            candidates.push(year);
+                        }
+                    }
+                }
+                
+                // 랜덤하게 3개 선택
+                while (wrongAnswers.length < 3 && candidates.length > 0) {
+                    const idx = Math.floor(Math.random() * candidates.length);
+                    wrongAnswers.push(candidates[idx]);
+                    usedYears.add(candidates[idx]);
+                    candidates.splice(idx, 1);
+                }
+            } else {
+                // 고대~중세: 전체에서 랜덤
+                const ancientQuestions = allQuestions.filter(q => q.period === 'ancient' && q.year !== correctYear);
+                const shuffled = ancientQuestions.sort(() => Math.random() - 0.5).slice(0, 3);
+                wrongAnswers.push(...shuffled.map(q => q.year));
+            }
+            
+            return wrongAnswers;
+        }
+
+        function formatYear(year) {
+            if (year < 0) {
+                return `기원전 ${Math.abs(year)}년`;
+            }
+            return `${year}년`;
+        }
+
+        function showQuestion() {
+            const q = currentQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+            
+            document.getElementById('questionNumber').textContent = `${currentQuestionIndex + 1}/${currentQuestions.length}`;
+            document.getElementById('score').textContent = `정답: ${score}`;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('question').textContent = `'${q.event}'은(는) 언제 일어났나요?`;
+            
+            const wrongAnswers = generateWrongAnswers(q.year, q.period);
+            const options = [q.year, ...wrongAnswers].sort(() => Math.random() - 0.5);
+            
+            const optionsHtml = options.map(opt => 
+                `<div class="option" onclick="selectAnswer(${opt}, ${q.year})">${formatYear(opt)}</div>`
+            ).join('');
+            
+            document.getElementById('options').innerHTML = optionsHtml;
+            document.getElementById('nextBtn').classList.remove('show');
+        }
+
+        function selectAnswer(selected, correct) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                const yearText = opt.textContent;
+                const optYear = yearText.includes('기원전') 
+                    ? -parseInt(yearText.match(/\d+/)[0])
+                    : parseInt(yearText.match(/\d+/)[0]);
+                
+                if (optYear === correct) {
+                    opt.classList.add('correct');
+                } else if (optYear === selected && selected !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            if (selected === correct) {
+                score++;
+                document.getElementById('score').textContent = `정답: ${score}`;
+                createConfetti();
+            } else {
+                // 틀린 문제 저장
+                const currentQuestion = currentQuestions[currentQuestionIndex];
+                if (!wrongQuestions.find(q => q.event === currentQuestion.event && q.year === currentQuestion.year)) {
+                    wrongQuestions.push(currentQuestion);
+                }
+            }
+            
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = ['#667eea', '#764ba2', '#f093fb', '#4facfe'][Math.floor(Math.random() * 4)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = `confetti-fall ${2 + Math.random()}s linear`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizCard').classList.remove('active');
+            document.getElementById('resultCard').classList.add('active');
+            
+            const percentage = (score / currentQuestions.length) * 100;
+            let emoji = '🎉';
+            let message = '완벽합니다!';
+            
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = '만점! 당신은 동아시아사의 달인!';
+                createConfetti();
+                createConfetti();
+            } else if (percentage >= 80) {
+                emoji = '🎉';
+                message = '훌륭해요! 거의 다 맞췄어요!';
+                createConfetti();
+            } else if (percentage >= 60) {
+                emoji = '👏';
+                message = '좋아요! 조금만 더 노력하면 만점!';
+            } else if (percentage >= 40) {
+                emoji = '💪';
+                message = '괜찮아요! 다시 도전해보세요!';
+            } else {
+                emoji = '📚';
+                message = '아직 공부가 더 필요해요!';
+            }
+            
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultScore').textContent = `${score}/${currentQuestions.length}`;
+            document.getElementById('resultText').textContent = message;
+
+            // 틀린 문제가 있으면 다시 풀기 버튼 표시
+            if (wrongQuestions.length > 0) {
+                document.getElementById('retryWrongBtn').style.display = 'block';
+            } else {
+                document.getElementById('retryWrongBtn').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
